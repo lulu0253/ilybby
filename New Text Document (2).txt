@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffe6e6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 3rem;
+            margin-bottom: 30px;
+            z-index: 10;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #6c757d;
+            color: white;
+            position: relative;
+        }
+
+        /* Heart Balloons */
+        .balloon {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-color: #ff4d6d;
+            transform: rotate(45deg);
+            animation: float 10s infinite ease-in-out;
+            opacity: 0.7;
+            z-index: 1;
+        }
+
+        .balloon::before, .balloon::after {
+            content: "";
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-color: #ff4d6d;
+            border-radius: 50%;
+        }
+
+        .balloon::before { left: -25px; }
+        .balloon::after { top: -25px; }
+
+        @keyframes float {
+            0% { transform: translate(0, 100vh) rotate(45deg); }
+            100% { transform: translate(100vw, -100vh) rotate(45deg); }
+        }
+
+        /* Success Message */
+        #message {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        #message h2 {
+            color: #ff4d6d;
+            font-size: 2.5rem;
+        }
+
+        .big-heart {
+            font-size: 100px;
+            animation: beat 1s infinite;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-content">
+        <h1>Will you be my Valentine? ❤️</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Yes</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+        </div>
+    </div>
+
+    <div id="message">
+        <div class="big-heart">❤️</div>
+        <h2>I knew you would say yes!</h2>
+        <p style="font-size: 1.5rem; color: #555;">
+            See you at <strong>[Insert Hotel Name]</strong> <br> 
+            tonight at <strong>[Insert Time]</strong>!
+        </p>
+    </div>
+
+    <script>
+        // Create floating heart balloons
+        function createBalloons() {
+            for (let i = 0; i < 15; i++) {
+                let balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.style.left = Math.random() * 100 + "vw";
+                balloon.style.top = Math.random() * 100 + "vh";
+                balloon.style.animationDuration = (Math.random() * 5 + 5) + "s";
+                balloon.style.opacity = Math.random();
+                document.body.appendChild(balloon);
+            }
+        }
+
+        // Move the "No" button away
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            btn.style.position = 'absolute';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // Show the success message
+        function celebrate() {
+            document.getElementById('message').style.display = 'flex';
+        }
+
+        createBalloons();
+    </script>
+</body>
+</html>
